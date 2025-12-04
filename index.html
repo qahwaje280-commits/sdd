@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة التفاعلي الكامل - الوحدة الثانية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+        
+        .instructions ol {
+            padding-right: 20px;
+            margin: 10px 0;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .question-types {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .type-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .type-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .type-btn.active {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+        
+        .type-direct {
+            background-color: #ffd166;
+            color: #8a6d00;
+        }
+        
+        .type-multiple {
+            background-color: #06d6a0;
+            color: #004d36;
+        }
+        
+        .type-explanation {
+            background-color: #118ab2;
+            color: white;
+        }
+        
+        .type-memory {
+            background-color: #ef476f;
+            color: white;
+        }
+        
+        .type-analysis {
+            background-color: #9d4edd;
+            color: white;
+        }
+        
+        .type-all {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .questions-container {
+            padding: 25px;
+        }
+        
+        .question-card {
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-right: 5px solid #4a6491;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .question-number {
+            background-color: #4a6491;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .question-type {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.8;
+        }
+        
+        .options-container {
+            margin: 20px 0;
+        }
+        
+        .option {
+            padding: 15px;
+            margin: 12px 0;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            transform: translateX(-5px);
+        }
+        
+        .option.selected {
+            border-color: #4a6491;
+            background-color: #e3f2fd;
+        }
+        
+        .option.correct {
+            border-color: #06d6a0;
+            background-color: #d4edda;
+        }
+        
+        .option.incorrect {
+            border-color: #ef476f;
+            background-color: #f8d7da;
+        }
+        
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #6c757d;
+            color: white;
+            border-radius: 50%;
+            margin-left: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-letter {
+            background-color: #4a6491;
+        }
+        
+        .option.correct .option-letter {
+            background-color: #06d6a0;
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: #ef476f;
+        }
+        
+        .answer-container {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            border-right: 4px solid #118ab2;
+        }
+        
+        .answer-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            font-weight: bold;
+            color: #118ab2;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .answer-text {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .check-btn {
+            background-color: #4a6491;
+            color: white;
+        }
+        
+        .check-btn:hover {
+            background-color: #2c3e50;
+        }
+        
+        .show-answer-btn {
+            background-color: #118ab2;
+            color: white;
+        }
+        
+        .show-answer-btn:hover {
+            background-color: #0d6a8a;
+        }
+        
+        .reset-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #545b62;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .show-all-btn {
+            background-color: #06d6a0;
+            color: #004d36;
+        }
+        
+        .hide-all-btn {
+            background-color: #ef476f;
+            color: white;
+        }
+        
+        .reset-all-btn {
+            background-color: #ffd166;
+            color: #8a6d00;
+        }
+        
+        .filter-info {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #e8f4fc;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .results-summary {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid #4a6491;
+        }
+        
+        .results-summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .results-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            padding: 15px 25px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #f0f7ff;
+            color: #666;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .question-types {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .type-btn {
+                width: 90%;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 90%;
+            }
+            
+            .results-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>بنك الأسئلة التفاعلي للطالب</h1>
+            <div class="subtitle">الوحدة الثانية: أغراض الشعر الجاهلي - كاملة</div>
+            <div class="instructions">
+                <h3>طريقة الاستخدام:</h3>
+                <ol>
+                    <li>اختر نوع الأسئلة من الأعلى للتصفية</li>
+                    <li>في أسئلة الاختيار من متعدد: اختر الإجابة التي تعتقد أنها صحيحة</li>
+                    <li>اضغط على زر "التحقق من الإجابة" للتحقق من صحتها</li>
+                    <li>اضغط على زر "إظهار الإجابة الكاملة" لعرض الشرح التفصيلي</li>
+                    <li>يمكنك إعادة تعيين السؤال أو كل الأسئلة في أي وقت</li>
+                </ol>
+            </div>
+        </header>
+        
+        <div class="results-summary" id="resultsSummary" style="display: none;">
+            <h3>نتائج الإجابات</h3>
+            <div class="results-stats">
+                <div class="stat">
+                    <div class="stat-value" id="totalQuestionsStat">0</div>
+                    <div class="stat-label">إجمالي الأسئلة</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="answeredStat">0</div>
+                    <div class="stat-label">تمت الإجابة</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="correctStat">0</div>
+                    <div class="stat-label">إجابات صحيحة</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="scoreStat">0%</div>
+                    <div class="stat-label">النسبة المئوية</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question-types">
+            <button class="type-btn type-all active" data-type="all">جميع الأسئلة</button>
+            <button class="type-btn type-direct" data-type="direct">أسئلة مباشرة</button>
+            <button class="type-btn type-multiple" data-type="multiple">اختيار من متعدد</button>
+            <button class="type-btn type-explanation" data-type="explanation">أسئلة التعليل (علل)</button>
+            <button class="type-btn type-memory" data-type="memory">أسئلة التذكر (اذكر)</button>
+            <button class="type-btn type-analysis" data-type="analysis">أسئلة التحليل</button>
+        </div>
+        
+        <div class="filter-info" id="filterInfo">عرض جميع الأسئلة</div>
+        
+        <div class="questions-container" id="questionsContainer">
+            <!-- سيتم إضافة الأسئلة هنا بواسطة JavaScript -->
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn show-all-btn" id="showAllBtn">إظهار جميع الإجابات</button>
+            <button class="control-btn hide-all-btn" id="hideAllBtn">إخفاء جميع الإجابات</button>
+            <button class="control-btn reset-all-btn" id="resetAllBtn">إعادة تعيين جميع الأسئلة</button>
+        </div>
+        
+        <footer>
+            <p>بنك أسئلة تفاعلي شامل للوحدة الثانية: أغراض الشعر الجاهلي</p>
+            <p>مصدر الأسئلة: القانون والآداب - أول 4 وحدات 2008</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات الأسئلة الكاملة للوحدة الثانية
+        const questions = [
+            // أسئلة من صفحات الوحدة الثانية (5-15)
+            {
+                id: 1,
+                type: "multiple",
+                text: "الغرض الشعري الذي يعتبر أهم أغراض الشعر الجاهلي:",
+                options: ["الوصف", "الغزل", "المديح", "الرثاء"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: الغزل (ب)<br><br>السبب: الغزل هو أهم أغراض الشعر الجاهلي لأنه أكثرها تأثيرًا واستعمالاً، وقد جعله الشعراء مقدمة لقصائدهم في المدح والفخر وغيرها.",
+                page: "الصفحة 7"
+            },
+            {
+                id: 2,
+                type: "multiple",
+                text: "الغرض الشعري الجاهلي الذي يعتبر فنًا مطروقًا من الشعراء تغنّوا به واتخذوه جلية لقصائدهم وزينةً لأشعارهم:",
+                options: ["الوصف", "الفخر", "المديح", "الغزل"],
+                correctAnswer: "د",
+                answer: "الإجابة الصحيحة: الغزل (د)<br><br>السبب: كان الشعراء يتخذون الغزل جلية لقصائدهم وزينة لأشعارهم، ويجعلونه مقدمة لبعض قصائدهم.",
+                page: "الصفحة 7"
+            },
+            {
+                id: 3,
+                type: "multiple",
+                text: "البعد الذي اهتم به الدارسون في بيانه للمقدمة الغزلية بسبب تأثيره في السامع واستمالة الممدوح:",
+                options: ["البعد النفسي", "البعد الثقافي", "البعد الاجتماعي", "البعد الإنساني"],
+                correctAnswer: "أ",
+                answer: "الإجابة الصحيحة: البعد النفسي (أ)<br><br>السبب: يهدف البعد النفسي في المقدمة الغزلية إلى التأثير في السامع واستمالة الممدوح.",
+                page: "الصفحة 7"
+            },
+            {
+                id: 4,
+                type: "multiple",
+                text: "الغرض الشعري الذي يمثل التغني بالأمجاد، ويكون عادةً بادعاء أشياء للنفس أو للقبيلة ليست في متناول الناس كلهم:",
+                options: ["المديح", "الوصف", "الفخر", "الغزل"],
+                correctAnswer: "ج",
+                answer: "الإجابة الصحيحة: الفخر (ج)<br><br>السبب: الفخر هو التغني بالأمجاد والادعاء بأشياء للنفس أو للقبيلة ليست في متناول الناس كلهم.",
+                page: "الصفحة 7"
+            },
+            {
+                id: 5,
+                type: "explanation",
+                text: "علل: افتتاح بعض الشعراء قصائدهم بمقدمة طللية؟",
+                answer: "إن الافتتاحية - ويجمع أنواعها والغزلية خاصة - للقصيدة كالمقدمة الموسيقية: توقظ مشاعر الشاعر والمتلقي معًا، وتبعث في كل منهما النشاط الروحي الفني، فينطلق الشاعر في فنه مبدعًا نغمًا شجيًا، ويُقبل السامعون والمتلقون منجذبين إلى عواطفهم وانفعالاتهم.",
+                page: "الصفحة 7"
+            },
+            {
+                id: 6,
+                type: "direct",
+                text: "ما المقصود بالفخر؟",
+                answer: "هو التغني بالأمجاد، ويكون عادةً بادعاء أشياء للنفس أو للقبيلة ليست في متناول الناس كلهم.",
+                page: "الصفحة 8"
+            },
+            {
+                id: 7,
+                type: "memory",
+                text: "اذكر أهم المواضيع التي تحدث عنها الفخر؟",
+                answer: "يقوم على التغني بالبطولة والشهامة، وكثرة الحروب، وشدة الغارات، والنصر والغلبة، والقوة، والبأس، والعدد، والخيل، والإبل، والسلاح، وإثارة الرعب في نفوس الأعداء.",
+                page: "الصفحة 8"
+            },
+            {
+                id: 8,
+                type: "memory",
+                text: "اذكر نوعي الفخر في الشعر الجاهلي:",
+                answer: "1) الفخر الذاتي: وهو فخر الشاعر بنفسه وصفاته.<br>2) الفخر القبلي: وهو فخر الشاعر بقبيلته ومآثرها. وكان الفخر القبلي مقترنًا بالفخر الذاتي.",
+                page: "الصفحة 8"
+            },
+            {
+                id: 9,
+                type: "direct",
+                text: "ما المقصود بالرثاء اصطلاحاً؟",
+                answer: "البكاء على الميت والثناء عليه ومدحه وتعداد خصاله الحميدة، ويشتمل على صدق العاطفة لما فيه من تعبير عن الحزن والفقد.",
+                page: "الصفحة 9"
+            },
+            {
+                id: 10,
+                type: "memory",
+                text: "ما هي المحاور التي تقوم عليها قصيدة الرثاء؟",
+                answer: "أ) الذّاب: بكاء الأهل والأقارب والأحبة عند موتهم.<br>ب) التأبين: الثناء على الميت وذكر محاسنه وأفضاله.<br>ج) العزاء: القناعة بأن الموت حق وأنه نهاية كل حيّ وأنه مصيبنا جميعاً.",
+                page: "الصفحة 9"
+            },
+            {
+                id: 11,
+                type: "memory",
+                text: "للرثاء نوعان، اذكرهما:",
+                answer: "أ) رثاء النفس: كان الشعراء يرثون أنفسهم إذا ما أحسوا بدنو الأجل.<br>ب) رثاء الآخر: رثاء الأهل، رثاء الأحبة، رثاء الأبطال.",
+                page: "الصفحة 9"
+            },
+            {
+                id: 12,
+                type: "direct",
+                text: "ما المقصود بالمديح؟",
+                answer: "هو الثناء والإطراء على الممدوح، إذ يُبدي الشاعر إعجابه بالممدوح.",
+                page: "الصفحة 10"
+            },
+            {
+                id: 13,
+                type: "memory",
+                text: "اذكر القيم التي كان الشعراء في أوائل العصر الجاهلي يمدحون بها القبيلة، باعتبارها ضرورية للعيش تحت مظلتها؟",
+                answer: "وكان الشعراء كثيرًا ما يمدحون القبيلة التي يجدون فيها كرم الجوار فيشيدون بغزاتها وإبلها وشجاعة أبنائها وإكرام الضيف ورعاية حقوق الجوار.",
+                page: "الصفحة 10"
+            },
+            {
+                id: 14,
+                type: "direct",
+                text: "ما الخاصية التي امتاز بها غرض المديح في أواخر العصر الجاهلي، ومثل عليه؟",
+                answer: "اتخاذ الشعراء المديح وسيلة إلى الكسب. مثال ذلك: كما وردنا من أخبار عن وفود الشعراء إلى سلاطين المناظرة والاحتفالات، يمدحونهم وبالتالي يكسبون منهم.",
+                page: "الصفحة 10"
+            },
+            {
+                id: 15,
+                type: "memory",
+                text: "اذكر أهم الشعراء الذين اتخذوا المديح وسيلة إلى الكسب:",
+                answer: "أ) الأعشى<br>ب) النابغة الذبياني",
+                page: "الصفحة 10"
+            },
+            {
+                id: 16,
+                type: "explanation",
+                text: "هل كان وصف الشعر الجاهلي وصفًا تسجيليًا أم وصفًا أدبيًا تخيليًا؟",
+                answer: "إن الوصف الجاهلي كان أقرب إلى الواقعية التسجيلية يصور ويصوّر، ويستجل الواقع المرئي، لكنه بأي حال لم يكن وصفًا ينتهي بمطابقة الواقع بصورة شعرية طبق الأصل، إنه كان وصفًا واقعيًا أدبيًا يضفي الشاعر عليه لمساته الشعرية الفنية وبصمته الخاصة التي تحاول تقديم تصوير فني للواقع بقلم الشاعر وبصمته الفنية.",
+                page: "الصفحة 11"
+            },
+            {
+                id: 17,
+                type: "memory",
+                text: "ما أسماء الحيوانات التي وصفها الشعراء الجاهليون وصفًا بديعًا في أشعارهم؟",
+                answer: "أ) وصف الناقة: أكثر من وصف الناقة في مسيرة الرحلة وأسقطوا عليها مشاعرهم.<br>ب) تصوير حمار الوحش: وأبدعوا في تصوير حمار الوحش في معرض رحلة الصيد.<br>ج) وصف الذئب: أورد الشعر الجاهلي حيزًا لوصفه، وأبدعوا في ربطه بالرحلة والظلمة والهواجس النفسية للشاعر.<br>د) وصف الخيل: فقد تركوا لها مساحات واسعة في الوصف، متتبعين حركات الخيل كلها.<br>هـ) وصفوا الضباع والنسور والغربان والوعول والضبّ والطير والغفّار والقطا وغيرها.",
+                page: "الصفحة 11"
+            },
+            {
+                id: 18,
+                type: "multiple",
+                text: "الغرض الشعري الذي يتسم بصدق العاطفة في الشعر الجاهلي هو:",
+                options: ["الوصف", "المديح", "الفخر", "الرثاء"],
+                correctAnswer: "د",
+                answer: "الإجابة الصحيحة: الرثاء (د)<br><br>السبب: الرثاء يتسم بصدق العاطفة لما فيه من تعبير عن الحزن والفقد والبكاء على الميت.",
+                page: "الصفحة 13"
+            },
+            {
+                id: 19,
+                type: "multiple",
+                text: "المحور الذي يُمثله التعريف التالي: 'بكاء الأهل والأقارب والأحبّة عند موتهم' ضمن المحاور التي تقوم عليها قصيدة الرثاء؟",
+                options: ["الذّاب", "التأبين", "العزاء", "اللطم"],
+                correctAnswer: "أ",
+                answer: "الإجابة الصحيحة: الذّاب (أ)<br><br>السبب: الذّاب هو بكاء الأهل والأقارب والأحبة عند موتهم.",
+                page: "الصفحة 13"
+            },
+            {
+                id: 20,
+                type: "multiple",
+                text: "المحور الذي يُمثله التعريف التالي: 'الثناء على الميت وذكر محاسنه وأفضاله' ضمن المحاور التي تقوم عليها قصيدة الرثاء؟",
+                options: ["الذّاب", "التأبين", "العزاء", "اللطم"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: التأبين (ب)<br><br>السبب: التأبين هو الثناء على الميت وذكر محاسنه وأفضاله.",
+                page: "الصفحة 13"
+            },
+            {
+                id: 21,
+                type: "multiple",
+                text: "المحور الذي يُمثله التعريف التالي: 'القناعة بأنّ الموت حقّ وأنه نهاية كل حيّ وأنه مصيبنا جميعا' ضمن المحاور التي تقوم عليها قصيدة الرثاء؟",
+                options: ["الذّاب", "التأبين", "العزاء", "اللطم"],
+                correctAnswer: "ج",
+                answer: "الإجابة الصحيحة: العزاء (ج)<br><br>السبب: العزاء هو القناعة بأن الموت حق وأنه نهاية كل حيّ وأنه مصيبنا جميعاً.",
+                page: "الصفحة 13"
+            },
+            {
+                id: 22,
+                type: "multiple",
+                text: "الشاعر الذي يمثل البيت الشعري 'زهينٍ يلّى، وكلّ فتى ستبيّنى...' هو:",
+                options: ["الخنساء", "بشر بن أبي خازم الأسدي", "امرؤ القيس", "طرفة بن العبد"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: بشر بن أبي خازم الأسدي (ب)<br><br>السبب: هذا البيت من قصيدة بشر بن أبي خازم الأسدي الذي يرثي نفسه.",
+                page: "الصفحة 13"
+            },
+            {
+                id: 23,
+                type: "multiple",
+                text: "أهم غرض شعري اشتهرت به الخنساء هو:",
+                options: ["رثاء النفس", "رثاء الأهل", "الفخر القبلي", "الغزل"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: رثاء الأهل (ب)<br><br>السبب: اشتهرت الخنساء برثاء أخيها صخر وقصائدها المؤثرة في الرثاء.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 24,
+                type: "multiple",
+                text: "من القيم التي كان الشعراء في العصر الجاهلي يمدحون القبائل من أجلها:",
+                options: ["كثرة الأموال والذهب", "جمال النساء والقصور", "الشجاعة والكرم ورعاية حقوق الجوار", "كثرة الأبناء والأتعام"],
+                correctAnswer: "ج",
+                answer: "الإجابة الصحيحة: الشجاعة والكرم ورعاية حقوق الجوار (ج)<br><br>السبب: هذه القيم كانت أساسية في حياة القبيلة وكان الشعراء يمدحونها.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 25,
+                type: "multiple",
+                text: "من هو هؤدة بن علي الذي مدحه الأعشى؟",
+                options: ["شاعر جاهلي من بني تميم", "سيد بني حنيفة", "ملك من ملوك الغساسنة", "ملك من ملوك المناذرة"],
+                correctAnswer: "د",
+                answer: "الإجابة الصحيحة: ملك من ملوك المناذرة (د)<br><br>السبب: هؤدة بن علي هو ملك من ملوك المناذرة الذين مدحهم الشعراء.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 26,
+                type: "multiple",
+                text: "الخاصية التي امتاز بها غرض المديح في أواخر العصر الجاهلي هي:",
+                options: ["ارتباطه بالقيم الدينية", "اتخاذ الشعراء المديح وسيلة إلى الكسب", "اقتصاره على مدح الأقارب", "اندماجه مع غرض الرثاء في القصائد"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: اتخاذ الشعراء المديح وسيلة إلى الكسب (ب)<br><br>السبب: في أواخر العصر الجاهلي أصبح المديح وسيلة لكسب العطاء من الممدوحين.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 27,
+                type: "multiple",
+                text: "الشعراء الذين اتخذوا المديح وسيلة إلى الكسب:",
+                options: ["حسان بن ثابت ولبيد بن ربيعة والنابغة", "امرؤ القيس وعمرو بن كلثوم والنابغة", "الأعشى وحسان بن ثابت والنابغة", "الأعشى وعنترة بن شداد والنابغة"],
+                correctAnswer: "ج",
+                answer: "الإجابة الصحيحة: الأعشى وحسان بن ثابت والنابغة (ج)<br><br>السبب: هؤلاء الشعراء اشتهروا باتخاذ المديح وسيلة للكسب.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 28,
+                type: "multiple",
+                text: "الغرض الشعري الذي يمثله البيت الشعري: 'أرَّقتُ لأمضي الهمّ عند اختياري...' هو:",
+                options: ["الغزل", "الوصف", "الرثاء", "المديح"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: الوصف (ب)<br><br>السبب: هذا البيت يصف الناقة وهو من شعر الوصف.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 29,
+                type: "multiple",
+                text: "كلّ من الشعراء الآتيين اتخذوا المديح وسيلة إلى الكسب ما عدا:",
+                options: ["الخنساء", "النابغة الذبياني", "حسان بن ثابت", "الأعشى"],
+                correctAnswer: "أ",
+                answer: "الإجابة الصحيحة: الخنساء (أ)<br><br>السبب: الخنساء اشتهرت بالرثاء وليس المديح كوسيلة للكسب.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 30,
+                type: "multiple",
+                text: "الغرض الشعري الذي استعان به الشعراء في العصر الجاهلي لرسم حياتهم وتصوير ما فيها من مقومات وعناصر هو:",
+                options: ["الرثاء", "الفخر", "الوصف", "المديح"],
+                correctAnswer: "ج",
+                answer: "الإجابة الصحيحة: الوصف (ج)<br><br>السبب: الوصف هو الغرض الذي يستعين به الشعراء لرسم الحياة وتصوير مقوماتها.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 31,
+                type: "multiple",
+                text: "الحيوان الذي أبدع الشاعر الجاهلي في ربطه بالرحلة والظلمة والهواجس النفسية:",
+                options: ["الناقة", "الخيل", "حمار الوحش", "الذئب"],
+                correctAnswer: "د",
+                answer: "الإجابة الصحيحة: الذئب (د)<br><br>السبب: الذئب كان مرتبطاً في الشعر الجاهلي بالرحلة والظلمة والهواجس النفسية.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 32,
+                type: "multiple",
+                text: "الحيوان الذي أكثر الشاعر الجاهلي من وصفه في مسيرة الرحلة وأسقط عليه مشاعره:",
+                options: ["الناقة", "الخيل", "حمار الوحش", "الذئب"],
+                correctAnswer: "أ",
+                answer: "الإجابة الصحيحة: الناقة (أ)<br><br>السبب: الناقة كانت وسيلة الرحلة الرئيسية وأكثر الحيوانات التي وصفها الشعراء.",
+                page: "الصفحة 14"
+            },
+            {
+                id: 33,
+                type: "multiple",
+                text: "بناء على دراستك لغرض الوصف في الشعر الجاهلي الجملة الصحيحة فيما يأتي هي:",
+                options: [
+                    "وقف الشاعر الجاهلي عند المظهر العام للحياة في الوصف",
+                    "إن الوصف الجاهلي كان أقرب إلى التحليل الأديب",
+                    "إن الوصف الجاهلي كان وصفًا واقعيًا أديبًا",
+                    "رسم الشاعر الجاهلي بكلماته الأفكار العامة فقط للطبيعة"
+                ],
+                correctAnswer: "ج",
+                answer: "الإجابة الصحيحة: إن الوصف الجاهلي كان وصفًا واقعيًا أديبًا (ج)<br><br>السبب: الوصف الجاهلي جمع بين الواقعية والأدبية في التصوير.",
+                page: "الصفحة 15"
+            },
+            {
+                id: 34,
+                type: "multiple",
+                text: "الحيوان الذي تم وصفه في البيت الشعري: 'كجلمود صخر حطّه السيل من عَلَى...'",
+                options: ["الناقة", "الخيل", "حمار الوحش", "الذئب"],
+                correctAnswer: "ب",
+                answer: "الإجابة الصحيحة: الخيل (ب)<br><br>السبب: هذا البيت من شعر امرئ القيس يصف فيه الخيل.",
+                page: "الصفحة 15"
+            },
+            {
+                id: 35,
+                type: "multiple",
+                text: "الحيوان الذي تم وصفه في البيت الشعري: 'أرَّقتُ لأمضي الهمّ عند اختياري... بهوجاء مرقال تروّع وتغتدي'",
+                options: ["الناقة", "الخيل", "حمار الوحش", "الذئب"],
+                correctAnswer: "أ",
+                answer: "الإجابة الصحيحة: الناقة (أ)<br><br>السبب: هذا البيت يصف الناقة وصفاً دقيقاً.",
+                page: "الصفحة 15"
+            },
+            // أسئلة إضافية من بقية الوحدة
+            {
+                id: 36,
+                type: "analysis",
+                text: "ما المقصود بأن الشعر الجاهلي 'وثيقة اجتماعية وسياسية'؟",
+                answer: "أي وثيقة دقيقة لحياتهم وبيئتهم وحروبهم، فيقدّم الشاعر المعاني متكشفة كأنها أشياء محسوسة وحقائق مشاهدة، لذا كان الشعر مرآة تلك الحياة كاشفًا نظام المجتمع وطبقاته والأحداث التي مرّت عليه.",
+                page: "الصفحة 16"
+            },
+            {
+                id: 37,
+                type: "analysis",
+                text: "ما أهم خصائص الشعر الجاهلي؟",
+                answer: "1. العناية بالألفاظ والتراكيب عناية كبيرة.<br>2. وضوح المعاني، فليس فيها تعقيد ولا غموض في زمانهم.<br>3. ابتلاق اللفظ مع المعنى.<br>4. وثيقة دقيقة لحياتهم وبيئتهم وحروبهم.<br>5. انتزاع الصور من عالمه المادي.<br>6. تعدد الموضوعات.<br>7. توظيف الحكمة.<br>8. اتّحاد النغم الموسيقي للقصيدة وتساوي القوافي.",
+                page: "الصفحة 16"
+            }
+        ];
+
+        // تعريف أنواع الأسئلة وألوانها
+        const questionTypes = {
+            "direct": { name: "سؤال مباشر", color: "#ffd166", textColor: "#8a6d00" },
+            "multiple": { name: "اختيار من متعدد", color: "#06d6a0", textColor: "#004d36" },
+            "explanation": { name: "سؤال تعليل (علل)", color: "#118ab2", textColor: "white" },
+            "memory": { name: "سؤال تذكر (اذكر)", color: "#ef476f", textColor: "white" },
+            "analysis": { name: "سؤال تحليل", color: "#9d4edd", textColor: "white" }
+        };
+
+        // حالة الطالب
+        let studentAnswers = {};
+        let currentFilter = "all";
+        const questionsContainer = document.getElementById('questionsContainer');
+        const filterInfo = document.getElementById('filterInfo');
+        const resultsSummary = document.getElementById('resultsSummary');
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            setupEventListeners();
+            updateResults();
+        });
+        
+        // عرض الأسئلة بناءً على التصفية الحالية
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+            
+            // تصفية الأسئلة حسب النوع المحدد
+            const filteredQuestions = currentFilter === "all" 
+                ? questions 
+                : questions.filter(q => q.type === currentFilter);
+            
+            // تحديث معلومات التصفية
+            const typeName = currentFilter === "all" ? "جميع الأسئلة" : questionTypes[currentFilter].name;
+            filterInfo.textContent = `عرض ${typeName} (${filteredQuestions.length} سؤال)`;
+            
+            // عرض الأسئلة المصفاة
+            filteredQuestions.forEach(question => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.id = `question-${question.id}`;
+                
+                const typeInfo = questionTypes[question.type];
+                const studentAnswer = studentAnswers[question.id];
+                const isAnswered = studentAnswer !== undefined;
+                const isCorrect = isAnswered && studentAnswer.selected === question.correctAnswer;
+                
+                // بناء محتوى السؤال
+                let questionContent = `
+                    <div class="question-header">
+                        <div class="question-number">سؤال ${question.id}</div>
+                        <div class="question-type" style="background-color: ${typeInfo.color}; color: ${typeInfo.textColor}">
+                            ${typeInfo.name}
+                        </div>
+                        <div style="font-size: 0.9rem; color: #666;">${question.page}</div>
+                    </div>
+                    <div class="question-text">${question.text}</div>
+                `;
+                
+                // إضافة خيارات الاختيار من متعدد إن وجدت
+                if (question.type === "multiple" && question.options) {
+                    questionContent += '<div class="options-container">';
+                    question.options.forEach((option, index) => {
+                        const letter = String.fromCharCode(65 + index); // A, B, C, D
+                        let optionClass = 'option';
+                        let letterClass = 'option-letter';
+                        
+                        if (isAnswered) {
+                            if (letter === question.correctAnswer) {
+                                optionClass += ' correct';
+                                letterClass += ' correct';
+                            } else if (letter === studentAnswer.selected && letter !== question.correctAnswer) {
+                                optionClass += ' incorrect';
+                                letterClass += ' incorrect';
+                            }
+                        } else if (letter === studentAnswer?.selected) {
+                            optionClass += ' selected';
+                            letterClass += ' selected';
+                        }
+                        
+                        questionContent += `
+                            <div class="${optionClass}" data-answer="${letter}" data-question="${question.id}">
+                                <span class="${letterClass}">${letter}</span>
+                                ${option}
+                            </div>
+                        `;
+                    });
+                    questionContent += '</div>';
+                }
+                
+                // إضافة أزرار التحكم
+                questionContent += `
+                    <div class="buttons-container">
+                `;
+                
+                if (question.type === "multiple") {
+                    questionContent += `
+                        <button class="action-btn check-btn" data-question="${question.id}" ${isAnswered ? 'disabled' : ''}>
+                            ${isAnswered ? 'تم التحقق' : 'التحقق من الإجابة'}
+                        </button>
+                    `;
+                }
+                
+                questionContent += `
+                        <button class="action-btn show-answer-btn" data-question="${question.id}">
+                            ${isAnswered ? 'إظهار الشرح التفصيلي' : 'إظهار الإجابة الكاملة'}
+                        </button>
+                        <button class="action-btn reset-btn" data-question="${question.id}">
+                            إعادة تعيين
+                        </button>
+                    </div>
+                    <div class="answer-container" id="answer-${question.id}">
+                        <div class="answer-title">${question.type === 'multiple' ? 'الشرح التفصيلي' : 'الإجابة الكاملة'}:</div>
+                        <div class="answer-text">${question.answer}</div>
+                    </div>
+                `;
+                
+                questionCard.innerHTML = questionContent;
+                questionsContainer.appendChild(questionCard);
+            });
+            
+            // إضافة مستمعي الأحداث
+            setupQuestionEventListeners();
+        }
+        
+        // إعداد مستمعي الأحداث للأسئلة
+        function setupQuestionEventListeners() {
+            // اختيار إجابة في أسئلة الاختيار من متعدد
+            document.querySelectorAll('.option[data-answer]').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-question');
+                    const answer = this.getAttribute('data-answer');
+                    const question = questions.find(q => q.id == questionId);
+                    
+                    if (!question || studentAnswers[questionId]?.checked) return;
+                    
+                    // تحديث اختيار الطالب
+                    studentAnswers[questionId] = {
+                        selected: answer,
+                        checked: false
+                    };
+                    
+                    // إعادة عرض السؤال
+                    renderQuestions();
+                });
+            });
+            
+            // زر التحقق من الإجابة
+            document.querySelectorAll('.check-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-question');
+                    const studentAnswer = studentAnswers[questionId];
+                    
+                    if (!studentAnswer || studentAnswer.checked) return;
+                    
+                    // تحديث حالة الإجابة
+                    studentAnswers[questionId].checked = true;
+                    studentAnswers[questionId].isCorrect = studentAnswer.selected === questions.find(q => q.id == questionId).correctAnswer;
+                    
+                    // إعادة عرض السؤال
+                    renderQuestions();
+                    updateResults();
+                });
+            });
+            
+            // زر إظهار الإجابة
+            document.querySelectorAll('.show-answer-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-question');
+                    const answerContainer = document.getElementById(`answer-${questionId}`);
+                    
+                    if (answerContainer.classList.contains('show')) {
+                        answerContainer.classList.remove('show');
+                        this.textContent = studentAnswers[questionId] ? 'إظهار الشرح التفصيلي' : 'إظهار الإجابة الكاملة';
+                    } else {
+                        answerContainer.classList.add('show');
+                        this.textContent = 'إخفاء الإجابة';
+                    }
+                });
+            });
+            
+            // زر إعادة تعيين السؤال
+            document.querySelectorAll('.reset-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-question');
+                    delete studentAnswers[questionId];
+                    
+                    // إعادة عرض السؤال
+                    renderQuestions();
+                    updateResults();
+                });
+            });
+        }
+        
+        // إعداد مستمعي الأحداث للأزرار الرئيسية
+        function setupEventListeners() {
+            // أزرار تصفية الأنواع
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة الفعالية من جميع الأزرار
+                    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                    
+                    // إضافة الفعالية للزر المضغوط
+                    this.classList.add('active');
+                    
+                    // تحديث التصفية الحالية
+                    currentFilter = this.getAttribute('data-type');
+                    
+                    // إعادة عرض الأسئلة المصفاة
+                    renderQuestions();
+                });
+            });
+            
+            // زر إظهار جميع الإجابات
+            document.getElementById('showAllBtn').addEventListener('click', function() {
+                document.querySelectorAll('.answer-container').forEach(container => {
+                    container.classList.add('show');
+                });
+                
+                document.querySelectorAll('.show-answer-btn').forEach(btn => {
+                    btn.textContent = 'إخفاء الإجابة';
+                });
+            });
+            
+            // زر إخفاء جميع الإجابات
+            document.getElementById('hideAllBtn').addEventListener('click', function() {
+                document.querySelectorAll('.answer-container').forEach(container => {
+                    container.classList.remove('show');
+                });
+                
+                document.querySelectorAll('.show-answer-btn').forEach(btn => {
+                    const questionId = btn.getAttribute('data-question');
+                    btn.textContent = studentAnswers[questionId] ? 'إظهار الشرح التفصيلي' : 'إظهار الإجابة الكاملة';
+                });
+            });
+            
+            // زر إعادة تعيين جميع الأسئلة
+            document.getElementById('resetAllBtn').addEventListener('click', function() {
+                if (confirm('هل أنت متأكد من إعادة تعيين جميع الأسئلة؟ سيتم حذف جميع إجاباتك.')) {
+                    studentAnswers = {};
+                    renderQuestions();
+                    updateResults();
+                }
+            });
+        }
+        
+        // تحديث النتائج
+        function updateResults() {
+            const totalQuestions = questions.length;
+            const answeredQuestions = Object.keys(studentAnswers).length;
+            const correctAnswers = Object.values(studentAnswers).filter(answer => answer.isCorrect).length;
+            const score = answeredQuestions > 0 ? Math.round((correctAnswers / answeredQuestions) * 100) : 0;
+            
+            // تحديث الإحصائيات
+            document.getElementById('totalQuestionsStat').textContent = totalQuestions;
+            document.getElementById('answeredStat').textContent = answeredQuestions;
+            document.getElementById('correctStat').textContent = correctAnswers;
+            document.getElementById('scoreStat').textContent = `${score}%`;
+            
+            // إظهار أو إخفاء ملخص النتائج
+            if (answeredQuestions > 0) {
+                resultsSummary.style.display = 'block';
+            } else {
+                resultsSummary.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
